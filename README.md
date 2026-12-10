@@ -14,7 +14,7 @@ NaughtyOrNice is a custom Minecraft plugin designed to manage gameplay mechanics
 
 The project includes custom systems for player interactions, event sessions, voting, trivia, rewards, weather, snow and other gameplay mechanics.
 
-It was originally developed by **Pix**, with the goal of creating a custom experience tailored to the event's requirements.
+It was originally developed by **Pixter**, with the goal of creating a custom experience tailored to the event's requirements.
 
 This repository contains the original development work up to version `v0.7.0`.
 
@@ -76,13 +76,13 @@ Development notes and implementation details are available in:
 
 ## Credits and Attribution
 
-**Original Project Developer:** Pix
+**Original Project Developer:** Pixter
 
 **Original Codebase:** NaughtyOrNice v0.7.0
 
 AI-assisted development tools, including Claude, were used throughout the development process.
 
-The project was planned, directed and developed under Pix's supervision. This included defining features, organizing development phases, reviewing implementations and coordinating the overall architecture.
+The project was planned, directed and developed by Pixter. This included defining features, organizing development phases, reviewing implementations and coordinating the overall architecture.
 
 Further development and modifications should be credited to their respective contributors.
 

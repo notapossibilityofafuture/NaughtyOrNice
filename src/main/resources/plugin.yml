@@ -1,0 +1,40 @@
+name: NaughtyOrNice
+version: '${version}'
+main: com.napoaf.naughtyornice.NaughtyOrNice
+api-version: '1.21'
+description: Christmas life-series event plugin
+authors: [napoaf]
+
+commands:
+  nn:
+    description: Naughty or Nice administration
+    usage: /nn help
+    aliases: [naughtynice]
+  vote:
+    description: Vote for a player to join the Naughty List
+    usage: /vote <player>
+  answer:
+    description: Answer Santa Bot's trivia question
+    usage: /answer <number or text>
+
+permissions:
+  naughtynice.admin:
+    description: Full access to Naughty or Nice administration
+    default: op
+    children:
+      naughtynice.lives: true
+      naughtynice.lists: true
+      naughtynice.trivia: true
+      naughtynice.events: true
+  naughtynice.lives:
+    description: Manage player lives
+    default: op
+  naughtynice.lists:
+    description: Manage Naughty and Nice lists
+    default: op
+  naughtynice.trivia:
+    description: Control Santa Bot trivia
+    default: op
+  naughtynice.events:
+    description: Start/stop the event, snow, Red Winter and other events
+    default: op

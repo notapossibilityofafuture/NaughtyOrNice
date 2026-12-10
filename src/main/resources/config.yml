@@ -1,0 +1,196 @@
+# Naughty or Nice - main configuration
+
+event:
+  # Lives every new player starts with (1-3). Colors: 3 green, 2 yellow, 1 red, 0 eliminated.
+  starting-lives: 3
+  # Worlds where lives and protection apply. `*` matches any text, a leading `!` excludes.
+  # Example for a generated world: ["myworld", "myworld_nether", "!aerostudio_*"]
+  worlds:
+    - world
+    - world_nether
+    - world_the_end
+
+# Event sessions. The current one is stored in the database and changed with /nn session <1-3>.
+# Defaults follow the organizer's rules; later phases add more per-session values here.
+sessions:
+  1:
+    naughty-voting: true
+    nice-voting: false
+    snow-multiplier: 1.0
+  2:
+    naughty-voting: true
+    nice-voting: true   # the one-time Nice List vote, near the end of the session
+    snow-multiplier: 1.0
+  3:
+    naughty-voting: false
+    nice-voting: false
+    # PENDING organizer confirmation: session 3 has "increased" snow accumulation, the factor is not given.
+    snow-multiplier: 2.0
+
+# Which deaths remove one life, per life color (confirmed by the organizer).
+#   pvp         = killed by a player (vanilla kill attribution, includes recent hits before a fall, etc.)
+#   mob         = killed by a mob with no recent player involvement
+#   environment = fall, fire, lava, drowning, void, etc.
+deaths:
+  green: [pvp, mob, environment]
+  yellow: [pvp]
+  red: [pvp]
+
+# PvP rules (confirmed by the organizer). These are fixed by design and NOT configurable.
+# Priority, from strongest to weakest:
+#   1. Nice List players are immune to everyone (reds and naughty players included), always.
+#   2. Self-defense: a Naughty List player can kill ANYONE who attacked them during the window,
+#      whatever the colors are. Only Naughty List players can use it.
+#   3. Green  attacker: cannot initiate attacks or kill anyone.
+#      Yellow attacker: can attack yellow and red players, not green players.
+#      Red    attacker: can attack anyone.
+#   4. Naughty List players lose their color protection, so yellow and red can attack them
+#      (a green attacker still cannot).
+protection:
+  # Master switch for all PvP restrictions.
+  enabled: true
+  # Length of the self-defense window after a Naughty List player is hit.
+  self-defense-window-seconds: 15
+
+# Naughty List rules confirmed by the organizer (fixed, not configurable):
+#   - Only players with voting rights can vote. The nightly trivia grants them (a later phase);
+#     admins can use /nn naughty rights <player> on|off in the meantime.
+#   - Nobody can vote for themselves.
+#   - Reds, eliminated players, Nice List members and players already on the Naughty List cannot be selected.
+#     Everyone else can, whether or not they answered the trivia.
+#   - The most voted players are selected, ties broken randomly.
+#   - Players leave the list when they die and, automatically, at sunrise.
+# Whether voting happens at all is decided per session (see `sessions`).
+naughty-list:
+  # PENDING organizer confirmation: when voting rights (earned from trivia) are lost.
+  #   voting-end = when the voting session closes (current default)
+  #   sunrise    = at the next sunrise
+  #   never      = only admins clear them
+  voting-rights-expiry: voting-end
+  # How many players are selected per session.
+  list-size: 3
+  # Seconds until a session closes by itself. 0 = an admin closes it with /nn naughty endvote.
+  # PENDING: when the vote opens and closes relative to the trivia is not confirmed.
+  voting-duration-seconds: 0
+  removal:
+    # Players leave the list when they die (confirmed).
+    on-death: true
+  glow:
+    # Purple players glow every interval-seconds for duration-seconds. 0 = no glow.
+    interval-seconds: 60
+    duration-seconds: 5
+
+# Nice List rules confirmed by the organizer (fixed, not configurable):
+#   - One vote only, in the session whose profile allows it (session 2), near its end. An admin starts it
+#     with /nn nice startvote.
+#   - Everyone who answered the Nice List trivia correctly can vote (they hold Nice voting rights; admins can
+#     use /nn nice rights <player> on|off until the trivia exists).
+#   - The 3 players with the most votes are selected, ties broken randomly.
+#   - Reds cannot be added. Nice List members are immune to everyone.
+# Not implemented (separate, unconfirmed): the extra-life decision by the three members.
+nice-list:
+  list-size: 3
+  # Seconds until the vote closes by itself. 0 = an admin closes it with /nn nice endvote.
+  voting-duration-seconds: 0
+  # PENDING organizer confirmation: may voters vote for themselves? (Naughty List: no.)
+  allow-self-vote: false
+
+# Custom night (confirmed by the organizer): the night stops at midnight, the clock ticks, the Westminster
+# Chimes play, players can only sleep afterwards ("You are too excited to fall asleep." before that), and when
+# everyone is in bed Santa Bot asks the trivia. The night cannot end until the trivia is completed.
+# Sunrise and sundown follow normal Minecraft time. Only living, online players in the night world count as
+# "everyone"; players elsewhere and offline players are ignored (PENDING organizer confirmation).
+night:
+  enabled: true
+  # The world where the night rules apply (a single world).
+  world: world
+  ticking:
+    sound: block.note_block.hat
+    volume: 1.0
+    duration-seconds: 10
+  chimes:
+    # A sound from a resource pack (for example naughtyornice:westminster). Empty = the built-in
+    # note-block Westminster melody followed by the hour strikes below.
+    custom-sound: ""
+    custom-duration-seconds: 20
+    sound: block.note_block.chime
+    strike-sound: block.bell.use
+    volume: 1.0
+    note-interval-ticks: 10
+    strikes: 12
+    strike-interval-ticks: 30
+  # PENDING organizer confirmation: what happens when the trivia is completed.
+  #   skip-to-sunrise = the night ends at once and everyone wakes up (default)
+  #   release         = the hold is lifted and normal sleeping/time rules end the night
+  after-trivia: skip-to-sunrise
+  # Playtest helper until Santa Bot exists: completes the trivia automatically after this many seconds.
+  # 0 = off (an admin completes it with /nn night endtrivia).
+  trivia-stub-seconds: 0
+
+# Santa Bot trivia (confirmed by the organizer): a different question every night when everyone is in bed,
+# the same question for everybody. Correct answers give the session's rewards and, when voting is enabled in the
+# session, voting rights. Wrong answers give coal. If everybody answers wrongly, Evil Snowmen spawn.
+# Questions are in trivia.yml, rewards and penalties per session in rewards.yml.
+trivia:
+  enabled: true
+  # PENDING organizer confirmation. 0 = the question stays open until every player present has answered
+  # (an AFK player would hold the night; admins have /nn trivia stop). Above 0, players who have not answered
+  # when time runs out count as wrong.
+  answer-timeout-seconds: 0
+
+# Evil Snowmen: hostile snow golems that spawn around players when everybody answered wrongly.
+evil-snowmen:
+  enabled: true
+  per-player: 2
+  max-total: 24
+  spawn-radius: 12
+  health: 10.0
+  # Snow golem snowballs do no damage in vanilla; this is the damage of one hit.
+  snowball-damage: 2.0
+  # Some snowmen get a name from this list (for example Life Series inspired names). Empty = no names.
+  names: []
+  named-fraction: 0.5
+  # Remaining snowmen are removed after this many seconds. 0 = never.
+  despawn-after-seconds: 300
+  target-range: 24.0
+  # PENDING organizer confirmation: Nice List players are completely immune, so they are not attacked.
+  attack-nice-list: false
+
+# Winter weather and snow accumulation (confirmed by the organizer): it always snows, snow layers pile up over
+# time, eight layers become a full snow block, light sources never melt snow, and session 3 accumulates faster
+# (`sessions.<n>.snow-multiplier`). Snow is only ever placed into free air on a solid surface, never replaces
+# blocks, only touches chunks that are already loaded around players, and stops at `max-depth-blocks`.
+# Toggle at runtime with /nn snow toggle.
+snow:
+  enabled: true
+  # World name patterns (`*` wildcard). Use the generated world's name.
+  worlds:
+    - world
+  # Keep the storm on so it never stops snowing (rain turns to snow only where the biome is cold).
+  keep-storm: true
+  # A step runs every interval-ticks (20 = once a second).
+  interval-ticks: 20
+  # Columns tried around each player on every step (multiplied by the session's snow-multiplier).
+  samples-per-player: 6
+  # Radius in blocks around each player where columns are tried.
+  radius: 48
+  # Snow never piles up beyond this many blocks of height in one column (8 layers = 1 block).
+  max-depth-blocks: 4
+  # Hard cap of blocks changed per step, for the whole server.
+  max-changes-per-step: 40
+  # Warm and dry biomes where snow must not accumulate. Biome keys, `*` wildcard allowed.
+  # Add the AeroRuins biomes that are warm or dry (for example "aeroruins:*savanna*") once the datapack is reviewed.
+  dry-biomes:
+    - "minecraft:desert"
+    - "minecraft:badlands"
+    - "minecraft:eroded_badlands"
+    - "minecraft:wooded_badlands"
+    - "minecraft:savanna"
+    - "minecraft:savanna_plateau"
+    - "minecraft:windswept_savanna"
+    - "minecraft:jungle"
+    - "minecraft:sparse_jungle"
+    - "minecraft:bamboo_jungle"
+
+# Extra logging for troubleshooting.
+debug: false

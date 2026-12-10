@@ -1,0 +1,97 @@
+# Santa Bot trivia. THE QUESTIONS BELOW ARE SAMPLES: replace them with the organizer's own.
+#
+# sessions.<n>.difficulty chooses which questions are asked in that session (easy, medium, hard, or any word
+# you use in 'difficulty'). If a session has no question of its difficulty, any question of the kind is used.
+#
+# kind: nightly (one every night) | nice (the one-time Nice List trivia)   [default nightly]
+# type: choice (answer = number of the right choice, or its text) | text (answer = accepted answer or a list)
+# A question is never repeated until every question of its kind has been asked.
+sessions:
+  1:
+    difficulty: easy
+  2:
+    difficulty: medium
+  3:
+    difficulty: hard
+
+questions:
+  - id: easy-creeper
+    difficulty: easy
+    question: "Which mob explodes when it gets close to you?"
+    choices: ["Creeper", "Zombie", "Skeleton", "Enderman"]
+    answer: 1
+  - id: easy-snow-layers
+    difficulty: easy
+    question: "How many snow layers make a full snow block?"
+    choices: ["4", "6", "8", "10"]
+    answer: 3
+  - id: easy-rudolph
+    difficulty: easy
+    type: text
+    question: "Which reindeer has a famously red nose?"
+    answer: ["Rudolph", "Rudolf"]
+  - id: easy-snow-golem
+    difficulty: easy
+    question: "Which block goes on top of a Snow Golem?"
+    choices: ["Carved pumpkin", "Diamond block", "Cake", "Torch"]
+    answer: 1
+  - id: easy-xmas-tree
+    difficulty: easy
+    question: "In which country did the Christmas tree tradition become popular?"
+    choices: ["Germany", "Brazil", "Japan", "Egypt"]
+    answer: 1
+
+  - id: medium-snowball
+    difficulty: medium
+    question: "How many snowballs fit in one stack?"
+    choices: ["8", "16", "32", "64"]
+    answer: 2
+  - id: medium-day
+    difficulty: medium
+    question: "How many ticks does a full Minecraft day last?"
+    choices: ["12000", "20000", "24000", "48000"]
+    answer: 3
+  - id: medium-sugar-cane
+    difficulty: medium
+    question: "What must be next to the block sugar cane grows on?"
+    choices: ["Water", "Lava", "Snow", "A torch"]
+    answer: 1
+  - id: medium-frost-walker
+    difficulty: medium
+    question: "Which enchantment freezes water under your feet?"
+    choices: ["Frost Walker", "Depth Strider", "Aqua Affinity", "Respiration"]
+    answer: 1
+
+  - id: hard-bedrock
+    difficulty: hard
+    question: "At which Y level is the lowest layer of bedrock in the Overworld?"
+    choices: ["-64", "0", "-59", "-128"]
+    answer: 1
+  - id: hard-portal
+    difficulty: hard
+    question: "What is the minimum number of obsidian blocks for a Nether portal frame (corners not needed)?"
+    choices: ["10", "12", "14", "16"]
+    answer: 1
+  - id: hard-wither-skulls
+    difficulty: hard
+    question: "How many Wither Skeleton Skulls are needed to summon the Wither?"
+    choices: ["2", "3", "4", "5"]
+    answer: 2
+  - id: hard-cane
+    difficulty: hard
+    question: "How tall can sugar cane naturally grow?"
+    choices: ["2", "3", "4", "5"]
+    answer: 2
+
+  - id: nice-color
+    kind: nice
+    difficulty: easy
+    question: "What color is the name of a Nice List player?"
+    choices: ["Purple", "Pink", "Green", "Blue"]
+    answer: 2
+  - id: nice-immunity
+    kind: nice
+    difficulty: easy
+    question: "Who can attack a Nice List player?"
+    choices: ["Only reds", "Only yellows", "Nobody", "Everybody"]
+    answer: 3

@@ -3,7 +3,7 @@
 A custom Minecraft event plugin developed for a Christmas-themed multiplayer event.
 
 **Current Version:** `v0.7.0`  
-**Development Status:** Work in Progress  
+**Development Status:** Project Canceled  
 **License:** PolyForm Noncommercial 1.0.0
 
 ---
